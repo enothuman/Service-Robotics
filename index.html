@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coloides en Acción — Juego Educativo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='55' r='40' fill='%2300BFA6' opacity='0.7'/><circle cx='38' cy='48' r='6' fill='white'/><circle cx='62' cy='48' r='6' fill='white'/><circle cx='38' cy='48' r='3' fill='%23333'/><circle cx='62' cy='48' r='3' fill='%23333'/><path d='M 38 68 Q 50 80 62 68' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="top-bar">
+      <div id="star-display">
+        <span class="star-icon" id="star1">&#9734;</span>
+        <span class="star-icon" id="star2">&#9734;</span>
+        <span class="star-icon" id="star3">&#9734;</span>
+      </div>
+      <div id="game-title-bar">COLOIDES EN ACCIÓN</div>
+      <div id="score-display">Puntos: <span id="score-value">0</span></div>
+      <button id="mute-btn" title="Silenciar">&#9835;</button>
+    </div>
+    <div id="game-area"></div>
+    <div id="level-nav"></div>
+  </div>
+
+  <!-- SVG Asset Definitions (hidden) -->
+  <div id="svg-assets" style="display:none">
+
+    <!-- Mascot Coli: Friendly droplet -->
+    <svg id="asset-mascot" viewBox="0 0 120 140" width="100" height="116">
+      <defs>
+        <radialGradient id="dropGrad" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#4DD0E1"/>
+          <stop offset="100%" stop-color="#00897B"/>
+        </radialGradient>
+      </defs>
+      <!-- Drop body -->
+      <path d="M 60 10 Q 60 10 35 60 Q 15 95 60 120 Q 105 95 85 60 Q 60 10 60 10 Z" fill="url(#dropGrad)" opacity="0.85"/>
+      <!-- Shine -->
+      <ellipse cx="45" cy="55" rx="10" ry="14" fill="white" opacity="0.3"/>
+      <!-- Eyes -->
+      <g class="mascot-eyes">
+        <circle cx="45" cy="72" r="8" fill="white"/>
+        <circle cx="72" cy="72" r="8" fill="white"/>
+        <circle cx="47" cy="72" r="4" fill="#333" class="pupil-left"/>
+        <circle cx="74" cy="72" r="4" fill="#333" class="pupil-right"/>
+      </g>
+      <!-- Mouth - happy -->
+      <path class="mascot-mouth mascot-mouth-happy" d="M 46 90 Q 58 105 72 90" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Mouth - sad (hidden by default) -->
+      <path class="mascot-mouth mascot-mouth-sad" d="M 46 100 Q 58 88 72 100" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" style="display:none"/>
+    </svg>
+
+    <!-- Beaker -->
+    <svg id="asset-beaker" viewBox="0 0 100 130" width="80" height="104">
+      <rect x="15" y="20" width="70" height="90" rx="5" fill="none" stroke="#555" stroke-width="3"/>
+      <rect x="25" y="10" width="50" height="15" rx="3" fill="none" stroke="#555" stroke-width="2"/>
+      <rect x="20" y="40" width="60" height="65" rx="3" fill="#B3E5FC" opacity="0.6" class="beaker-liquid"/>
+      <!-- Measurement lines -->
+      <line x1="18" y1="50" x2="25" y2="50" stroke="#999" stroke-width="1"/>
+      <line x1="18" y1="65" x2="25" y2="65" stroke="#999" stroke-width="1"/>
+      <line x1="18" y1="80" x2="25" y2="80" stroke="#999" stroke-width="1"/>
+    </svg>
+
+    <!-- Milk Glass -->
+    <svg id="asset-milk" viewBox="0 0 80 120" width="64" height="96">
+      <path d="M 15 20 L 10 110 Q 10 115 15 115 L 65 115 Q 70 115 70 110 L 65 20 Z" fill="none" stroke="#888" stroke-width="2"/>
+      <path d="M 18 35 L 13 108 Q 13 112 17 112 L 63 112 Q 67 112 67 108 L 62 35 Z" fill="#F5F5F5" opacity="0.9"/>
+      <!-- Fat globules -->
+      <circle cx="30" cy="60" r="4" fill="#FFF9C4" opacity="0.6"/>
+      <circle cx="50" cy="75" r="3" fill="#FFF9C4" opacity="0.6"/>
+      <circle cx="40" cy="50" r="3.5" fill="#FFF9C4" opacity="0.5"/>
+      <circle cx="55" cy="55" r="2.5" fill="#FFF9C4" opacity="0.6"/>
+      <circle cx="25" cy="80" r="3" fill="#FFF9C4" opacity="0.5"/>
+      <circle cx="45" cy="90" r="4" fill="#FFF9C4" opacity="0.4"/>
+    </svg>
+
+    <!-- Mayonnaise Jar -->
+    <svg id="asset-mayo" viewBox="0 0 80 110" width="64" height="88">
+      <rect x="20" y="5" width="40" height="12" rx="3" fill="#8D6E63"/>
+      <rect x="10" y="17" width="60" height="80" rx="8" fill="none" stroke="#A1887F" stroke-width="2"/>
+      <rect x="14" y="25" width="52" height="68" rx="6" fill="#FFF9C4"/>
+      <text x="40" y="65" text-anchor="middle" font-size="10" fill="#795548" font-weight="bold">MAYO</text>
+    </svg>
+
+    <!-- Fog/Cloud -->
+    <svg id="asset-fog" viewBox="0 0 140 90" width="112" height="72">
+      <ellipse cx="50" cy="55" rx="40" ry="25" fill="#CFD8DC" opacity="0.6"/>
+      <ellipse cx="90" cy="50" rx="35" ry="22" fill="#B0BEC5" opacity="0.5"/>
+      <ellipse cx="70" cy="40" rx="30" ry="20" fill="#ECEFF1" opacity="0.7"/>
+      <ellipse cx="40" cy="45" rx="25" ry="18" fill="#ECEFF1" opacity="0.5"/>
+      <ellipse cx="100" cy="60" rx="28" ry="18" fill="#CFD8DC" opacity="0.4"/>
+    </svg>
+
+    <!-- Flashlight -->
+    <svg id="asset-flashlight" viewBox="0 0 120 50" width="96" height="40">
+      <rect x="50" y="12" width="65" height="26" rx="5" fill="#FFC107" stroke="#F57F17" stroke-width="2"/>
+      <polygon points="50,8 20,0 20,50 50,42" fill="#FFD54F" stroke="#F57F17" stroke-width="2"/>
+      <circle cx="20" cy="25" r="12" fill="#FFF9C4" stroke="#F57F17" stroke-width="2"/>
+      <circle cx="20" cy="25" r="7" fill="#FFEB3B"/>
+    </svg>
+
+    <!-- Smoke -->
+    <svg id="asset-smoke" viewBox="0 0 100 120" width="80" height="96">
+      <!-- Fire base -->
+      <ellipse cx="50" cy="110" rx="20" ry="8" fill="#FF7043"/>
+      <path d="M 35 110 Q 40 85 50 90 Q 55 80 50 70 Q 60 80 55 90 Q 60 85 65 110 Z" fill="#FF5722" opacity="0.8"/>
+      <!-- Smoke particles -->
+      <circle cx="45" cy="50" r="12" fill="#9E9E9E" opacity="0.3"/>
+      <circle cx="55" cy="35" r="10" fill="#BDBDBD" opacity="0.25"/>
+      <circle cx="48" cy="20" r="8" fill="#E0E0E0" opacity="0.2"/>
+      <circle cx="40" cy="40" r="9" fill="#9E9E9E" opacity="0.2"/>
+      <circle cx="60" cy="25" r="7" fill="#BDBDBD" opacity="0.15"/>
+    </svg>
+
+    <!-- Ingredients -->
+    <svg id="asset-leche" viewBox="0 0 60 90" width="48" height="72">
+      <rect x="10" y="15" width="40" height="65" rx="4" fill="#E3F2FD" stroke="#90CAF9" stroke-width="2"/>
+      <rect x="18" y="5" width="24" height="15" rx="3" fill="#BBDEFB" stroke="#90CAF9" stroke-width="1.5"/>
+      <text x="30" y="55" text-anchor="middle" font-size="9" fill="#1565C0" font-weight="bold">LECHE</text>
+    </svg>
+
+    <svg id="asset-aceite" viewBox="0 0 50 100" width="40" height="80">
+      <rect x="8" y="30" width="34" height="60" rx="4" fill="#FFF9C4" stroke="#F9A825" stroke-width="2"/>
+      <rect x="16" y="15" width="18" height="20" rx="2" fill="#FFF176" stroke="#F9A825" stroke-width="1.5"/>
+      <text x="25" y="67" text-anchor="middle" font-size="7" fill="#F57F17" font-weight="bold">ACEITE</text>
+    </svg>
+
+    <svg id="asset-sal" viewBox="0 0 50 70" width="40" height="56">
+      <rect x="10" y="15" width="30" height="45" rx="4" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="2"/>
+      <rect x="15" y="8" width="20" height="12" rx="2" fill="#E0E0E0" stroke="#BDBDBD" stroke-width="1"/>
+      <circle cx="25" cy="8" r="2" fill="#9E9E9E"/>
+      <text x="25" y="43" text-anchor="middle" font-size="8" fill="#616161" font-weight="bold">SAL</text>
+    </svg>
+
+    <svg id="asset-vinagre" viewBox="0 0 50 100" width="40" height="80">
+      <rect x="8" y="30" width="34" height="60" rx="4" fill="#E8F5E9" stroke="#66BB6A" stroke-width="2"/>
+      <rect x="16" y="15" width="18" height="20" rx="2" fill="#C8E6C9" stroke="#66BB6A" stroke-width="1.5"/>
+      <text x="25" y="60" text-anchor="middle" font-size="6" fill="#2E7D32" font-weight="bold">VINAGRE</text>
+      <text x="25" y="70" text-anchor="middle" font-size="5" fill="#2E7D32">/LIMÓN</text>
+    </svg>
+
+    <svg id="asset-huevo" viewBox="0 0 50 70" width="40" height="56">
+      <ellipse cx="25" cy="38" rx="18" ry="25" fill="#FFF8E1" stroke="#D7CCC8" stroke-width="2"/>
+      <ellipse cx="25" cy="36" rx="14" ry="20" fill="#FFECB3" opacity="0.3"/>
+      <text x="25" y="60" text-anchor="middle" font-size="7" fill="#795548" font-weight="bold">HUEVO</text>
+    </svg>
+
+    <svg id="asset-mantequilla" viewBox="0 0 70 50" width="56" height="40">
+      <rect x="5" y="10" width="60" height="30" rx="4" fill="#FFF9C4" stroke="#FBC02D" stroke-width="2"/>
+      <text x="35" y="30" text-anchor="middle" font-size="6" fill="#F57F17" font-weight="bold">MANTEQUILLA</text>
+    </svg>
+
+    <svg id="asset-harina" viewBox="0 0 60 80" width="48" height="64">
+      <rect x="8" y="15" width="44" height="55" rx="4" fill="#EFEBE9" stroke="#A1887F" stroke-width="2"/>
+      <text x="30" y="48" text-anchor="middle" font-size="8" fill="#5D4037" font-weight="bold">HARINA</text>
+    </svg>
+
+    <svg id="asset-azucar" viewBox="0 0 60 80" width="48" height="64">
+      <rect x="8" y="15" width="44" height="55" rx="4" fill="#FAFAFA" stroke="#E0E0E0" stroke-width="2"/>
+      <text x="30" y="45" text-anchor="middle" font-size="7" fill="#757575" font-weight="bold">AZÚCAR</text>
+    </svg>
+
+    <!-- Mixing Bowl -->
+    <svg id="asset-bowl" viewBox="0 0 120 80" width="96" height="64">
+      <path d="M 10 30 Q 10 75 60 75 Q 110 75 110 30" fill="#EFEBE9" stroke="#8D6E63" stroke-width="3"/>
+      <ellipse cx="60" cy="30" rx="50" ry="12" fill="#D7CCC8" stroke="#8D6E63" stroke-width="2"/>
+    </svg>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
