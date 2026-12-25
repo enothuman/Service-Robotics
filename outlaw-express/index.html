@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Outlaw Express</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23DAA520'/><text x='50' y='62' text-anchor='middle' font-size='40' fill='%233E2723'>$</text></svg>">
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="top-bar">
+      <div id="gold-display">&#9733; <span id="gold-value">0</span></div>
+      <div id="game-title-bar">OUTLAW EXPRESS</div>
+      <div id="score-display">$<span id="score-value">0</span></div>
+      <button id="mute-btn" title="Mute">&#9835;</button>
+    </div>
+    <div id="game-area"></div>
+    <div id="level-nav"></div>
+  </div>
+
+  <div id="svg-assets" style="display:none">
+
+    <!-- Dolores: woman outlaw mascot -->
+    <svg id="asset-dolores" viewBox="0 0 80 120" width="60" height="90">
+      <defs>
+        <linearGradient id="ponchoGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8B4513"/>
+          <stop offset="100%" stop-color="#5D3A1A"/>
+        </linearGradient>
+      </defs>
+      <!-- Hat -->
+      <ellipse cx="40" cy="22" rx="28" ry="6" fill="#3E2723"/>
+      <path d="M 25 22 Q 28 5 40 3 Q 52 5 55 22" fill="#5D4037"/>
+      <rect x="25" y="18" width="30" height="6" rx="2" fill="#3E2723"/>
+      <!-- Hat band -->
+      <rect x="26" y="20" width="28" height="3" fill="#DAA520"/>
+      <!-- Head -->
+      <circle cx="40" cy="36" r="12" fill="#D2A679"/>
+      <!-- Eyes -->
+      <circle cx="35" cy="34" r="2.5" fill="white"/>
+      <circle cx="45" cy="34" r="2.5" fill="white"/>
+      <circle cx="36" cy="34" r="1.2" fill="#1B0E00"/>
+      <circle cx="46" cy="34" r="1.2" fill="#1B0E00"/>
+      <!-- Mouth happy -->
+      <path class="mouth-happy" d="M 35 41 Q 40 46 45 41" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Mouth determined (hidden) -->
+      <line class="mouth-determined" x1="35" y1="42" x2="45" y2="42" stroke="#8B4513" stroke-width="1.5" stroke-linecap="round" style="display:none"/>
+      <!-- Bandana -->
+      <path d="M 30 40 L 40 48 L 50 40" fill="#D32F2F"/>
+      <path d="M 32 42 L 40 46 L 48 42" fill="#B71C1C"/>
+      <!-- Poncho -->
+      <path d="M 15 55 L 40 48 L 65 55 L 60 95 Q 40 100 20 95 Z" fill="url(#ponchoGrad)"/>
+      <!-- Poncho stripes -->
+      <line x1="20" y1="70" x2="60" y2="70" stroke="#DAA520" stroke-width="2"/>
+      <line x1="22" y1="80" x2="58" y2="80" stroke="#DAA520" stroke-width="2"/>
+      <!-- Hair -->
+      <path d="M 28 28 Q 25 40 28 48" stroke="#1B0E00" stroke-width="3" fill="none"/>
+      <path d="M 52 28 Q 55 40 52 48" stroke="#1B0E00" stroke-width="3" fill="none"/>
+      <!-- Boots -->
+      <rect x="28" y="95" width="10" height="18" rx="3" fill="#3E2723"/>
+      <rect x="42" y="95" width="10" height="18" rx="3" fill="#3E2723"/>
+      <rect x="26" y="108" width="14" height="5" rx="2" fill="#5D4037"/>
+      <rect x="40" y="108" width="14" height="5" rx="2" fill="#5D4037"/>
+    </svg>
+
+    <!-- Steam Locomotive (inspired by #71) -->
+    <svg id="asset-train" viewBox="0 0 200 100" width="160" height="80">
+      <defs>
+        <linearGradient id="trainGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2E7D32"/>
+          <stop offset="100%" stop-color="#1B5E20"/>
+        </linearGradient>
+      </defs>
+      <!-- Boiler -->
+      <rect x="50" y="25" width="110" height="45" rx="8" fill="url(#trainGrad)" stroke="#1B5E20" stroke-width="2"/>
+      <!-- Cab -->
+      <rect x="140" y="15" width="40" height="55" rx="3" fill="#2E7D32" stroke="#1B5E20" stroke-width="2"/>
+      <rect x="148" y="22" width="12" height="15" rx="2" fill="#87CEEB" opacity="0.6"/>
+      <rect x="163" y="22" width="12" height="15" rx="2" fill="#87CEEB" opacity="0.6"/>
+      <!-- Number plate -->
+      <circle cx="100" cy="47" r="14" fill="#1B5E20"/>
+      <text x="100" y="52" text-anchor="middle" font-size="14" fill="white" font-weight="bold">71</text>
+      <!-- Smokestack -->
+      <rect x="62" y="8" width="14" height="20" rx="2" fill="#333"/>
+      <ellipse cx="69" cy="8" rx="10" ry="4" fill="#444"/>
+      <!-- Cowcatcher -->
+      <polygon points="20,72 50,55 50,72" fill="#8B4513" stroke="#5D4037" stroke-width="1"/>
+      <line x1="22" y1="72" x2="48" y2="58" stroke="#A1887F" stroke-width="1"/>
+      <line x1="30" y1="72" x2="48" y2="62" stroke="#A1887F" stroke-width="1"/>
+      <line x1="38" y1="72" x2="48" y2="66" stroke="#A1887F" stroke-width="1"/>
+      <!-- Headlight -->
+      <circle cx="52" cy="35" r="6" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.5"/>
+      <circle cx="52" cy="35" r="3" fill="#FFEB3B"/>
+      <!-- Wheels -->
+      <circle cx="70" cy="78" r="12" fill="#333" stroke="#555" stroke-width="2"/>
+      <circle cx="100" cy="78" r="12" fill="#333" stroke="#555" stroke-width="2"/>
+      <circle cx="130" cy="78" r="12" fill="#333" stroke="#555" stroke-width="2"/>
+      <circle cx="160" cy="78" r="8" fill="#333" stroke="#555" stroke-width="2"/>
+      <circle cx="70" cy="78" r="3" fill="#888"/>
+      <circle cx="100" cy="78" r="3" fill="#888"/>
+      <circle cx="130" cy="78" r="3" fill="#888"/>
+      <!-- Rail -->
+      <rect x="10" y="90" width="190" height="4" rx="1" fill="#8B4513"/>
+      <rect x="10" y="95" width="190" height="3" rx="1" fill="#A1887F"/>
+    </svg>
+
+    <!-- Train car -->
+    <svg id="asset-train-car" viewBox="0 0 140 80" width="112" height="64">
+      <rect x="10" y="15" width="120" height="45" rx="4" fill="#8B4513" stroke="#5D4037" stroke-width="2"/>
+      <rect x="15" y="20" width="25" height="20" rx="2" fill="#A1887F"/>
+      <rect x="50" y="20" width="25" height="20" rx="2" fill="#A1887F"/>
+      <rect x="85" y="20" width="25" height="20" rx="2" fill="#A1887F"/>
+      <rect x="10" y="55" width="120" height="4" fill="#5D4037"/>
+      <!-- Wheels -->
+      <circle cx="35" cy="68" r="8" fill="#333" stroke="#555" stroke-width="2"/>
+      <circle cx="105" cy="68" r="8" fill="#333" stroke="#555" stroke-width="2"/>
+      <circle cx="35" cy="68" r="2.5" fill="#888"/>
+      <circle cx="105" cy="68" r="2.5" fill="#888"/>
+      <rect x="5" y="76" width="130" height="3" rx="1" fill="#8B4513"/>
+    </svg>
+
+    <!-- Vault car -->
+    <svg id="asset-vault-car" viewBox="0 0 140 80" width="112" height="64">
+      <rect x="10" y="15" width="120" height="45" rx="4" fill="#616161" stroke="#424242" stroke-width="2"/>
+      <!-- Rivets -->
+      <circle cx="20" cy="22" r="2" fill="#9E9E9E"/>
+      <circle cx="120" cy="22" r="2" fill="#9E9E9E"/>
+      <circle cx="20" cy="52" r="2" fill="#9E9E9E"/>
+      <circle cx="120" cy="52" r="2" fill="#9E9E9E"/>
+      <!-- Lock -->
+      <circle cx="70" cy="37" r="10" fill="#DAA520" stroke="#B8860B" stroke-width="2"/>
+      <rect x="66" y="34" width="8" height="10" rx="1" fill="#B8860B"/>
+      <circle cx="70" cy="37" r="3" fill="#3E2723"/>
+      <rect x="10" y="55" width="120" height="4" fill="#424242"/>
+      <circle cx="35" cy="68" r="8" fill="#333" stroke="#555" stroke-width="2"/>
+      <circle cx="105" cy="68" r="8" fill="#333" stroke="#555" stroke-width="2"/>
+      <circle cx="35" cy="68" r="2.5" fill="#888"/>
+      <circle cx="105" cy="68" r="2.5" fill="#888"/>
+      <rect x="5" y="76" width="130" height="3" rx="1" fill="#8B4513"/>
+    </svg>
+
+    <!-- Dolores with 3 purple balloons -->
+    <svg id="asset-balloon-dolores" viewBox="0 0 100 180" width="75" height="135">
+      <!-- Balloon strings -->
+      <path d="M 30 80 Q 28 50 30 20" stroke="#333" stroke-width="1" fill="none"/>
+      <path d="M 50 75 Q 50 45 50 15" stroke="#333" stroke-width="1" fill="none"/>
+      <path d="M 70 80 Q 72 50 70 20" stroke="#333" stroke-width="1" fill="none"/>
+      <!-- Balloons -->
+      <ellipse cx="30" cy="18" rx="18" ry="22" fill="#7B1FA2" opacity="0.85"/>
+      <ellipse cx="50" cy="12" rx="18" ry="22" fill="#9C27B0" opacity="0.85"/>
+      <ellipse cx="70" cy="18" rx="18" ry="22" fill="#6A1B9A" opacity="0.85"/>
+      <!-- Shine on balloons -->
+      <ellipse cx="24" cy="12" rx="5" ry="8" fill="white" opacity="0.25"/>
+      <ellipse cx="44" cy="6" rx="5" ry="8" fill="white" opacity="0.25"/>
+      <ellipse cx="64" cy="12" rx="5" ry="8" fill="white" opacity="0.25"/>
+      <!-- Dolores mini -->
+      <ellipse cx="50" cy="88" rx="16" ry="4" fill="#3E2723"/>
+      <path d="M 38 88 Q 40 76 50 74 Q 60 76 62 88" fill="#5D4037"/>
+      <circle cx="50" cy="96" r="8" fill="#D2A679"/>
+      <circle cx="47" cy="95" r="1.5" fill="#1B0E00"/>
+      <circle cx="53" cy="95" r="1.5" fill="#1B0E00"/>
+      <path d="M 47 100 Q 50 103 53 100" stroke="#8B4513" stroke-width="1" fill="none"/>
+      <path d="M 36 108 L 50 102 L 64 108 L 60 145 Q 50 150 40 145 Z" fill="#8B4513"/>
+      <line x1="40" y1="125" x2="60" y2="125" stroke="#DAA520" stroke-width="1.5"/>
+      <path d="M 32 100 L 50 102 L 68 100" fill="#D32F2F"/>
+      <rect x="42" y="145" width="7" height="14" rx="2" fill="#3E2723"/>
+      <rect x="52" y="145" width="7" height="14" rx="2" fill="#3E2723"/>
+    </svg>
+
+    <!-- Gold bag -->
+    <svg id="asset-gold-bag" viewBox="0 0 50 60" width="40" height="48">
+      <path d="M 15 20 Q 5 35 8 50 Q 10 55 25 55 Q 40 55 42 50 Q 45 35 35 20 Z" fill="#DAA520"/>
+      <path d="M 15 20 Q 25 15 35 20" fill="#B8860B"/>
+      <rect x="20" y="12" width="10" height="10" rx="2" fill="#B8860B"/>
+      <text x="25" y="42" text-anchor="middle" font-size="14" fill="#3E2723" font-weight="bold">$</text>
+      <ellipse cx="25" cy="22" rx="8" ry="3" fill="none" stroke="#8B4513" stroke-width="1.5"/>
+    </svg>
+
+    <!-- Gold coin -->
+    <svg id="asset-coin" viewBox="0 0 40 40" width="32" height="32">
+      <circle cx="20" cy="20" r="18" fill="#DAA520" stroke="#B8860B" stroke-width="2"/>
+      <circle cx="20" cy="20" r="14" fill="none" stroke="#B8860B" stroke-width="1"/>
+      <text x="20" y="26" text-anchor="middle" font-size="16" fill="#3E2723" font-weight="bold">$</text>
+    </svg>
+
+    <!-- Stock certificate -->
+    <svg id="asset-certificate" viewBox="0 0 60 45" width="48" height="36">
+      <rect x="3" y="3" width="54" height="39" rx="2" fill="#FFF8E1" stroke="#DAA520" stroke-width="2"/>
+      <rect x="6" y="6" width="48" height="33" fill="none" stroke="#DAA520" stroke-width="0.5" stroke-dasharray="2,2"/>
+      <text x="30" y="18" text-anchor="middle" font-size="6" fill="#3E2723" font-weight="bold">STOCK</text>
+      <text x="30" y="26" text-anchor="middle" font-size="5" fill="#8B4513">CERTIFICATE</text>
+      <line x1="12" y1="32" x2="35" y2="32" stroke="#8B4513" stroke-width="0.5"/>
+      <circle cx="46" cy="32" r="5" fill="#D32F2F" opacity="0.6"/>
+    </svg>
+
+    <!-- Dynamite -->
+    <svg id="asset-dynamite" viewBox="0 0 40 55" width="32" height="44">
+      <rect x="12" y="15" width="16" height="35" rx="3" fill="#D32F2F" stroke="#B71C1C" stroke-width="1.5"/>
+      <text x="20" y="38" text-anchor="middle" font-size="8" fill="#FFF8E1" font-weight="bold">TNT</text>
+      <!-- Fuse -->
+      <path d="M 20 15 Q 22 8 25 5 Q 28 2 30 4" stroke="#8B4513" stroke-width="1.5" fill="none"/>
+      <!-- Spark -->
+      <circle cx="30" cy="3" r="3" fill="#FF9800"/>
+      <circle cx="30" cy="3" r="1.5" fill="#FFEB3B"/>
+    </svg>
+
+    <!-- Saloon -->
+    <svg id="asset-saloon" viewBox="0 0 120 100" width="96" height="80">
+      <rect x="10" y="30" width="100" height="65" fill="#8B4513" stroke="#5D4037" stroke-width="2"/>
+      <!-- Facade -->
+      <path d="M 5 30 L 60 5 L 115 30" fill="#A1887F" stroke="#8B4513" stroke-width="2"/>
+      <text x="60" y="22" text-anchor="middle" font-size="10" fill="#3E2723" font-weight="bold">SALOON</text>
+      <!-- Doors -->
+      <rect x="40" y="55" width="15" height="40" fill="#5D4037" stroke="#3E2723" stroke-width="1"/>
+      <rect x="55" y="55" width="15" height="40" fill="#5D4037" stroke="#3E2723" stroke-width="1"/>
+      <circle cx="53" cy="75" r="1.5" fill="#DAA520"/>
+      <circle cx="57" cy="75" r="1.5" fill="#DAA520"/>
+      <!-- Windows -->
+      <rect x="18" y="40" width="16" height="16" rx="1" fill="#87CEEB" opacity="0.5" stroke="#5D4037" stroke-width="1"/>
+      <rect x="86" y="40" width="16" height="16" rx="1" fill="#87CEEB" opacity="0.5" stroke="#5D4037" stroke-width="1"/>
+      <!-- Porch -->
+      <rect x="5" y="92" width="110" height="4" fill="#5D4037"/>
+      <rect x="15" y="30" width="4" height="62" fill="#5D4037"/>
+      <rect x="101" y="30" width="4" height="62" fill="#5D4037"/>
+    </svg>
+
+    <!-- Train station -->
+    <svg id="asset-station" viewBox="0 0 140 90" width="112" height="72">
+      <rect x="10" y="30" width="120" height="50" fill="#A1887F" stroke="#8B4513" stroke-width="2"/>
+      <!-- Roof overhang -->
+      <path d="M 0 30 L 70 8 L 140 30" fill="#5D4037" stroke="#3E2723" stroke-width="2"/>
+      <!-- Platform -->
+      <rect x="0" y="78" width="140" height="8" fill="#8B4513"/>
+      <!-- Windows -->
+      <rect x="20" y="40" width="20" height="18" rx="2" fill="#87CEEB" opacity="0.6" stroke="#5D4037" stroke-width="1"/>
+      <rect x="60" y="40" width="20" height="18" rx="2" fill="#87CEEB" opacity="0.6" stroke="#5D4037" stroke-width="1"/>
+      <rect x="100" y="40" width="20" height="18" rx="2" fill="#87CEEB" opacity="0.6" stroke="#5D4037" stroke-width="1"/>
+      <!-- Door -->
+      <rect x="45" y="45" width="14" height="33" rx="2" fill="#5D4037" stroke="#3E2723" stroke-width="1"/>
+      <circle cx="57" cy="62" r="1.5" fill="#DAA520"/>
+      <!-- Sign -->
+      <rect x="90" y="62" width="30" height="12" rx="2" fill="#FFF8E1" stroke="#8B4513" stroke-width="0.5"/>
+      <text x="105" y="72" text-anchor="middle" font-size="5" fill="#3E2723">STATION</text>
+    </svg>
+
+    <!-- Cactus -->
+    <svg id="asset-cactus" viewBox="0 0 50 80" width="40" height="64">
+      <rect x="20" y="15" width="10" height="55" rx="5" fill="#2E7D32"/>
+      <!-- Arms -->
+      <path d="M 20 35 Q 8 35 8 25 Q 8 18 12 18" fill="none" stroke="#2E7D32" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 30 45 Q 42 45 42 35 Q 42 28 38 28" fill="none" stroke="#2E7D32" stroke-width="8" stroke-linecap="round"/>
+      <!-- Spines -->
+      <line x1="25" y1="20" x2="25" y2="16" stroke="#66BB6A" stroke-width="0.5"/>
+      <line x1="22" y1="30" x2="18" y2="28" stroke="#66BB6A" stroke-width="0.5"/>
+      <line x1="28" y1="40" x2="32" y2="38" stroke="#66BB6A" stroke-width="0.5"/>
+      <line x1="25" y1="50" x2="25" y2="46" stroke="#66BB6A" stroke-width="0.5"/>
+      <!-- Ground -->
+      <ellipse cx="25" cy="70" rx="15" ry="4" fill="#D2B48C"/>
+    </svg>
+
+    <!-- Mountains -->
+    <svg id="asset-mountains" viewBox="0 0 390 120" width="390" height="120">
+      <polygon points="0,120 60,30 120,120" fill="#795548" opacity="0.6"/>
+      <polygon points="80,120 160,15 240,120" fill="#8D6E63" opacity="0.7"/>
+      <polygon points="200,120 280,25 360,120" fill="#6D4C41" opacity="0.6"/>
+      <polygon points="300,120 370,40 390,70 390,120" fill="#795548" opacity="0.5"/>
+      <!-- Snow caps -->
+      <polygon points="145,20 160,15 175,20 165,28 155,28" fill="white" opacity="0.8"/>
+      <polygon points="50,35 60,30 70,35 65,42 55,42" fill="white" opacity="0.7"/>
+    </svg>
+
+    <!-- Wanted poster -->
+    <svg id="asset-wanted-poster" viewBox="0 0 200 260" width="150" height="195">
+      <defs>
+        <filter id="rough">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4"/>
+          <feDisplacementMap in="SourceGraphic" scale="3"/>
+        </filter>
+      </defs>
+      <rect x="5" y="5" width="190" height="250" rx="3" fill="#FFF8E1" stroke="#8B4513" stroke-width="3"/>
+      <rect x="10" y="10" width="180" height="240" fill="none" stroke="#D2B48C" stroke-width="1"/>
+      <text x="100" y="40" text-anchor="middle" font-size="28" fill="#3E2723" font-weight="bold" font-family="serif">WANTED</text>
+      <line x1="30" y1="48" x2="170" y2="48" stroke="#8B4513" stroke-width="1"/>
+      <!-- Portrait area -->
+      <rect x="40" y="60" width="120" height="110" rx="4" fill="#EFEBE9" stroke="#A1887F" stroke-width="1"/>
+      <text x="100" y="200" text-anchor="middle" font-size="14" fill="#3E2723" font-weight="bold">DEAD OR ALIVE</text>
+      <text x="100" y="225" text-anchor="middle" font-size="20" fill="#D32F2F" font-weight="bold">$1,000</text>
+      <text x="100" y="245" text-anchor="middle" font-size="10" fill="#8B4513">REWARD</text>
+    </svg>
+
+    <!-- Single balloon -->
+    <svg id="asset-balloon" viewBox="0 0 40 60" width="32" height="48">
+      <ellipse cx="20" cy="22" rx="16" ry="20" fill="#9C27B0" opacity="0.85"/>
+      <ellipse cx="15" cy="15" rx="4" ry="7" fill="white" opacity="0.25"/>
+      <polygon points="17,42 20,45 23,42" fill="#7B1FA2"/>
+      <line x1="20" y1="45" x2="20" y2="58" stroke="#333" stroke-width="1"/>
+    </svg>
+
+    <!-- Bird obstacle -->
+    <svg id="asset-bird" viewBox="0 0 50 30" width="40" height="24">
+      <ellipse cx="25" cy="18" rx="12" ry="8" fill="#5D4037"/>
+      <circle cx="33" cy="14" r="5" fill="#6D4C41"/>
+      <polygon points="38,13 46,12 38,15" fill="#FF9800"/>
+      <circle cx="35" cy="13" r="1.5" fill="#1B0E00"/>
+      <!-- Wings -->
+      <path d="M 15 15 Q 5 5 10 10 Q 8 8 15 12" fill="#795548"/>
+      <path d="M 25 12 Q 22 2 28 6 Q 25 4 27 10" fill="#795548"/>
+    </svg>
+
+    <!-- Sheriff's lasso -->
+    <svg id="asset-lasso" viewBox="0 0 50 50" width="40" height="40">
+      <ellipse cx="25" cy="25" rx="18" ry="16" fill="none" stroke="#D2B48C" stroke-width="3"/>
+      <path d="M 42 30 Q 48 35 45 45" stroke="#D2B48C" stroke-width="3" fill="none"/>
+      <circle cx="45" cy="45" r="2" fill="#8B4513"/>
+    </svg>
+
+    <!-- Fuel can -->
+    <svg id="asset-fuel-can" viewBox="0 0 40 55" width="32" height="44">
+      <rect x="8" y="12" width="24" height="35" rx="3" fill="#616161" stroke="#424242" stroke-width="1.5"/>
+      <rect x="14" y="5" width="12" height="10" rx="2" fill="#757575" stroke="#424242" stroke-width="1"/>
+      <rect x="18" y="2" width="4" height="5" rx="1" fill="#9E9E9E"/>
+      <text x="20" y="34" text-anchor="middle" font-size="8" fill="#FFEB3B" font-weight="bold">GAS</text>
+      <rect x="12" y="22" width="16" height="2" fill="#9E9E9E"/>
+    </svg>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
